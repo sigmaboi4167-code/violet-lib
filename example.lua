@@ -198,12 +198,22 @@ local function BuildUniversal()
     Library:CreateSettingsPage(Window)
 end
 
--- loader: key -> pick a game -> loading animation -> that game's UI
+-- 1. key system (separate: remove this block if another whitelist already checks keys).
+--    Waits until a valid key is entered; a remembered key passes straight away.
+local KeyOk = Library:KeySystem({
+    Logo = "https://files.catbox.moe/qecwh0.png",
+    Key = "violet", -- placeholder key; swap in your own check: Key = function(Key) return ... end
+    KeyLink = "https://example.com/get-key" -- placeholder: your key site; "Get one now!" copies it
+})
+
+if not KeyOk then
+    return -- closed without a key
+end
+
+-- 2. loader: pick a game -> loading animation -> that game's UI
 Library:Loader({
     Title = "violet.lol",
     Logo = "https://files.catbox.moe/qecwh0.png",
-    Key = "violet", -- placeholder key; swap in your own check: Key = function(Key) return ... end
-    KeyLink = "https://example.com/get-key", -- placeholder: your key site; "Get one now!" copies it
     Rank = "Premium Member",
     Changelog = {
         "v1.0 - New loader with game picker",
